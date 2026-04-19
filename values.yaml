@@ -495,6 +495,8 @@ otel:
                   static_configs:
                     - targets:
                         - 192.168.0.117:8001
+                      labels:
+                        service_name: fastapi-metrics-demo
                   metrics_path: /metrics
 
         processors:
