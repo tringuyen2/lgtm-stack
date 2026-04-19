@@ -21,7 +21,7 @@ trace.set_tracer_provider(TracerProvider(resource=resource))
 tracer = trace.get_tracer(__name__)
 
 otlp_exporter = OTLPSpanExporter(
-    endpoint="http://localhost:4318/v1/traces"  # Tempo OTLP HTTP
+    endpoint="http://192.168.0.117:30320/v1/traces"
 )
 
 span_processor = BatchSpanProcessor(otlp_exporter)
@@ -48,3 +48,8 @@ def do_work():
         requests.get("https://httpbin.org/get")
 
         return {"status": "done"}
+
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)

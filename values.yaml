@@ -73,6 +73,9 @@ lgtm-distributed:
     enabled: true
     gateway:
       enabled: true
+      service:
+        type: NodePort
+        nodePort: 30100
     memberlist:
       service:
         enabled: true
@@ -200,6 +203,7 @@ mimir:
     structuredConfig:
       limits:
         max_label_names_per_series: 50  # Increased from default 30 to handle OTEL metrics
+        # out_of_order_time_window: 10m   # Allow duplicate/out-of-order samples within 10 min
   # Disable Grafana Agent Operator (we use OpenTelemetry instead)
   metaMonitoring:
     grafanaAgent:
@@ -473,7 +477,7 @@ otel:
           enabled: true
         kubernetesAttributes:
           enabled: true
-      
+
       config:
         receivers:
           otlp:
@@ -482,6 +486,16 @@ otel:
                 endpoint: 0.0.0.0:4317
               http:
                 endpoint: 0.0.0.0:4318
+          prometheus:
+            config:
+              scrape_configs:
+                # Additional jobs merged with daemon_scrape_configs.yaml
+                - job_name: fastapi-metrics-demo
+                  scrape_interval: 15s
+                  static_configs:
+                    - targets:
+                        - 192.168.0.117:8001
+                  metrics_path: /metrics
 
         processors:
           resourcedetection/env:

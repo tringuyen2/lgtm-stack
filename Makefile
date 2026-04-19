@@ -41,7 +41,7 @@ upgrade: ## Upgrade the chart
 
 uninstall: ## Uninstall the chart
 	helm uninstall $(RELEASE_NAME) -n $(NAMESPACE) || true
-	kubectl delete namespace $(NAMESPACE) --wait=false
+# 	kubectl delete namespace $(NAMESPACE) --wait=false
 
 cleanup: ## Clean up leftover OTEL resources
 	@echo "Cleaning up leftover OpenTelemetry resources..."
